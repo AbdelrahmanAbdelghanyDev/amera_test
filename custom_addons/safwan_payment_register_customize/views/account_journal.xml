@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_account_form_inherit" model="ir.ui.view">
+            <field name="name">view_account_form_inherit</field>
+            <field name="model">account.account</field>
+            <field name="inherit_id" ref="account.view_account_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='tag_ids']" position="after">
+                    <field name="advanced_journal_id"/>
+                </xpath>
+
+            </field>
+        </record>
+
+
+        <record id="account_journal_inherit" model="ir.ui.view">
+            <field name="name">account.journal.dashboard.inherit</field>
+            <field name="model">account.journal</field>
+            <field name="inherit_id" ref="account.account_journal_dashboard_kanban_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//t[@t-name='JournalBodySalePurchase']/div[2]/div[3]"
+                       position="after">
+
+                    <div class="row" t-if="dashboard.number_late">
+                        <div class="col overflow-hidden text-left">
+                            <a type="object" name="open_action" context="{'search_default_late': '1'}">
+                                <span t-if="journal_type == 'sale'" title="Advanced Account Balance">
+                                    <t t-esc="dashboard.adv_account_balance"/>
+                                    Advanced Account Balance
+                                </span>
+<!--                                <span t-if="journal_type == 'purchase'" title="Late Bills">-->
+<!--                                    <t t-esc="dashboard.number_late"/>-->
+<!--                                    Late Bills-->
+<!--                                </span>-->
+                            </a>
+                        </div>
+                        <div class="col-auto text-right">
+                            <span>
+                                <t t-esc="dashboard.adv_account_balance"/>
+                            </span>
+                        </div>
+                    </div>
+
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

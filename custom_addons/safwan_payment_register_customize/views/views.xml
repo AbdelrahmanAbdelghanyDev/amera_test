@@ -1,0 +1,50 @@
+<odoo>
+
+    <data>
+        <record id="account_payment_register_inherit" model="ir.ui.view">
+            <field name="name">account_payment_register_inherit</field>
+            <field name="model">account.payment.register</field>
+            <field name="inherit_id" ref="account.view_account_payment_register_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//label[@for='writeoff_account_id']" position="replace">
+
+                </xpath>
+                <xpath expr="//field[@name='writeoff_account_id']" position="replace">
+                </xpath>
+
+                <xpath expr="//label[@for='writeoff_label']" position="replace">
+
+                </xpath>
+                <xpath expr="//field[@name='writeoff_label']" position="replace">
+                </xpath>
+                <xpath expr="//field[@name='payment_method_line_id']" position="after">
+                    <field name="bank_name" invisible="show_partner_bank_account"/>
+                    <field name="check_number_2" invisible="show_partner_bank_account"/>
+                    <field name="ref_coll_batch" invisible="show_partner_bank_account"/>
+                    <field name="move_date" invisible="show_partner_bank_account "/>
+                    <field name="due_date" invisible="show_partner_bank_account"/>
+                    <field name="actual_date" invisible="show_partner_bank_account"/>
+                </xpath>
+<!--attrs="{'invisible': [('show_partner_bank_account', '=', True)]}"-->
+                <xpath expr="//group[@name='group2']" position="after">
+                     <group>
+                        <label for="remaining"/>
+                        <div>
+                            <field name="remaining"/>
+                        </div>
+                    </group>
+                    <field name="payment_register_lines"
+                           invisible="payment_difference_handling == 'open'">
+                        <list editable="bottom">
+                            <field name="account_id"/>
+                            <field name="writeoff_label"/>
+                            <field name="amount"/>
+                        </list>
+                    </field>
+
+                </xpath>
+<!-- attrs="{'invisible': [('payment_difference_handling','=','open')]}"-->
+            </field>
+        </record>
+    </data>
+</odoo>
