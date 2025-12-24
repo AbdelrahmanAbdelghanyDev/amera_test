@@ -169,7 +169,7 @@ class AccountPayment(models.Model):
         counterpart_balance = -liquidity_balance - (total if total else 0.0) - write_off_balance
 
         currency_id = self.currency_id.id
-        liquidity_line_name = self.payment_reference or (self.ref or _("Payment"))
+        liquidity_line_name = self.payment_reference or (self.memo or _("Payment"))
         counterpart_line_name = liquidity_line_name
 
         # v18 removed _prepare_payment_display_name and _get_default_line_name,
@@ -329,7 +329,7 @@ class AccountPaymentRegister(models.TransientModel):
             'actual_date': self.actual_date,
             'payment_type': self.payment_type,
             'partner_type': self.partner_type,
-            'ref': self.communication,
+            'memo': self.communication,
             'journal_id': self.journal_id.id,
             'currency_id': self.currency_id.id,
             'partner_id': self.partner_id.id,
