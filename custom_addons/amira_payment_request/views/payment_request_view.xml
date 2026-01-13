@@ -1,0 +1,247 @@
+<odoo>
+    <data>
+        <record id="payment_request_view_tree" model="ir.ui.view">
+            <field name="name">payment_request_view_tree</field>
+            <field name="model">payment.request</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="company_id" invisible="1"/>
+                    <field name="name"/>
+                    <field name="created_by_id" readonly="1" force_save="1" optional="1"/>
+                    <field name="date"/>
+<!--                    <field name="internal_transfer"/>-->
+                    <field name="type"/>
+                    <field name="payment_type"/>
+                    <field name="journal_id"/>
+                    <field name="destination_journal_id" optional="1"/>
+                    <field name="account_id" optional="1"/>
+                    <field name="reason_id" optional="1"/>
+                    <field name="amount"/>
+                    <field name="currency_id" optional="1"/>
+                    <field name="description" optional="1"/>
+                    <field name="partner_id"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+        <record id="payment_request_view_form" model="ir.ui.view">
+            <field name="name">payment_request_view_form</field>
+            <field name="model">payment.request</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <field name="current_user_id" invisible="1"/>
+                        <field name="user_ids" invisible="1"/>
+                        <field name="hide_buttons" invisible="1"/>
+                        <button string="Confirm" type="object" name="action_confirm"
+                                invisible="state != 'draft'"/>
+                        <button string="Approve" type="object" name="action_head_of_department_approve"
+                                invisible="hide_buttons == True or state != 'head_of_department'"/>
+                        <button string="Approve" type="object" name="action_ceo_approve"
+                                invisible="hide_buttons == True or state != 'ceo'"/>
+                        <button string="Approve" type="object" name="action_hr_approve"
+                                invisible="hide_buttons == True or state != 'hr'"/>
+                        <button string="Approve" type="object" name="action_finance_approve"
+                                invisible="hide_buttons == True or state != 'finance_approve'"/>
+                        <button string="Reject" type ="object" name="do_refuse"
+                                invisible="hide_buttons == True or state in ['draft', 'done']" />
+                        <!--                         <button string="Approve" type="object" name="action_approve"-->
+                        <!--                                                        attrs="{'invisible':[('state','!=','request')]}"/>-->
+
+                        <button string="Create Entry" type="object" name="action_create_entry"
+                                invisible="state != 'done' or payment_type_name != 'Salaries'" />
+                        <field name="payment_type_name" invisible="1"/>
+
+
+                        <!--                        <field name="current_user" invisible="1"/>-->
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="draft,head_of_department,ceo,hr,finance_approve,done"/>
+
+
+                    </header>
+                    <sheet>
+                        <div name="button_box" class="oe_button_box">
+                            <field name="payment_count" invisible="1"/>
+                            <button name="button_open_payments" class="oe_stat_button" type="object"
+                                    icon="fa-bars"
+                                    invisible="payment_count == 0">
+                                Payment
+                            </button>
+
+                            <field name="move_count" invisible="1"/>
+                            <button name="button_open_journal_entries" class="oe_stat_button" type="object"
+                                       invisible="payment_count != 0 or move_count == 0" icon="fa-bars"
+                                   >
+                                Journal Entry
+                            </button>
+                        </div>
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <field name="company_id" invisible="1"/>
+                            <group>
+                                 <field name="account_type_ids" invisible="1"/>
+                                <field name="payment_type_ids" invisible="1"/>
+                                <field name="account_ids" invisible="1"/>
+                                <field name="journal_ids" invisible="1"/>
+                                <field name="created_by_id" readonly="1" force_save="1"/>
+                                <field name="date" readonly="state != 'draft'"
+                                     />
+                                <field name="internal_transfer" readonly="1" force_save="1"
+                                invisible="payment_type_name != 'Internal Transfer'"
+                                />
+<!--                                readonly="state != 'draft'"-->
+                                <field name="type" required="1" widget="selection"
+                                       domain="[('id','in',account_type_ids)]"
+                                       readonly="state != 'draft'" />
+                                <field name="payment_type" widget="selection" domain="[('id','in',payment_type_ids)]"
+                                  readonly="state != 'draft'"/>
+                                <field name="reason_id"
+                                       readonly="state != 'draft'" />
+
+                            </group>
+                            <group>
+
+                                <field name="journal_id" domain="[('id','in',journal_ids)]"
+                                       invisible="state not in ['finance_approve', 'done']" required="state in ['finance_approve', 'done']"/>
+                                <field name="destination_journal_id" readonly="state != 'draft'"
+                               required="payment_type_name == 'Internal Transfer'"
+                                invisible="payment_type_name != 'Internal Transfer'"/>
+                                <field name="partner_id"    readonly="state != 'draft'"
+                                required="payment_type_name in ['Issuing Checks','Vendor Payment','Petty Cash','Loan','Expenses','Related Company Transfer','Partner Transfer','Third Party Partner','Fixed Assets','Third Party Partner','Funding For Company Safe','Fixed Assets']"
+                                 invisible="payment_type_name not in ['Issuing Checks','Vendor Payment','Petty Cash','Loan','Expenses','Related Company Transfer','Partner Transfer','Third Party Partner','Funding For Company Safe','Fixed Assets']"/>
+<!--                                <field name="account_id" domain="[('id','in',account_ids)]"  attrs="{'readonly':[('state','!=','draft')],-->
+<!--                                'required':[('payment_type_name','in',('Facility Payment','Partner Transfer','Related Company Transfer','Expenses','Loan','Third Party Partner','Funding For Company Safe','Fixed Assets'))],'invisible':[('payment_type_name','not in',('Facility Payment','Partner Transfer','Related Company Transfer','Expenses','Loan','Third Party Partner','Funding For Company Safe','Fixed Assets'))]}" />-->
+                                 <field name="account_id" domain="[('id','in',account_ids)]" required="1"/>
+
+
+                                <field name="amount" required="1"  readonly="state != 'draft'"/>
+                                <field name="currency_id" required="1" readonly="state != 'draft'"/>
+                                <field name="refuse_comment" invisible="refuse_comment == False"/>
+                                <field name="company_amount" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="description" readonly="state != 'draft'"/>
+                            </group>
+
+
+                        </group>
+                        <notebook>
+                            <page string="Historical Approve">
+                                <group>
+
+
+                                    <field name="history_approval"  >
+                                        <list create="False" edit="false" delete="False" editable="bottom" no_open="True">
+                                            <field name="assignee"/>
+                                            <field name="approve_date" widget="datetime"/>
+
+                                            <field name="state"/>
+
+                                            <field name="sequence"/>
+
+                                        </list>
+                                    </field>
+                                    <field name="approve_to_run" >
+                                        <list create="False" edit="false" delete="False" editable="bottom" no_open="True">
+                                            <field name="assignee" widget="many2many_tags"/>
+
+                                            <field name="state"/>
+
+                                            <field name="sequence"/>
+
+                                        </list>
+                                    </field>
+
+
+                                </group>
+
+
+                            </page>
+                              <page string="Historical Reject">
+                                <group>
+
+
+                                    <field name="history_reject"  >
+                                        <list create="False" edit="false" delete="False" editable="bottom" no_open="True">
+                                            <field name="assignee"/>
+                                            <field name="reject_date" widget="datetime"/>
+
+                                            <field name="state"/>
+
+                                            <field name="reject_reason"/>
+
+                                        </list>
+                                    </field>
+                                </group>
+                              </page>
+                        </notebook>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+
+        # Payment Request Sequence
+        <record id="payment_request_sequence" model="ir.sequence">
+            <field name="name">payment request sequence</field>
+            <field name="code">payment.request</field>
+            <field name="prefix">Pay.R/%(year)s/</field>
+            <field eval="1" name="number_next"/>
+            <field eval="1" name="number_increment"/>
+            <field eval="True" name="use_date_range"/>
+            <field eval="False" name="company_id"/>
+            <field name="padding">4</field>
+        </record>
+         <record id="view_payment_request_pivot" model="ir.ui.view">
+            <field name="name">payment.request.pivot</field>
+            <field name="model">payment.request</field>
+            <field name="arch" type="xml">
+                <pivot string="Payment Request" sample="1">
+<!--                    <field name="type" type="row"/>-->
+                    <field name="date" />
+                    <field name="amount"/>
+                    <field name="name"/>
+                    <field name="created_by_id" readonly="1" force_save="1"/>
+                    <field name="date"/>
+                    <field name="type"/>
+                    <field name="payment_type"/>
+                    <field name="journal_id"/>
+                    <field name="reason_id"/>
+                    <field name="amount"/>
+                    <field name="currency_id"/>
+                    <field name="description"/>
+                    <field name="state"/>
+                </pivot>
+            </field>
+        </record>
+
+
+        <record id="payment_request_action" model="ir.actions.act_window">
+            <field name="name">Payment Request</field>
+            <field name="res_model">payment.request</field>
+            <field name="view_mode">list,pivot,form</field>
+            <field name="domain">['|', ('allowed_user_ids','=', uid), ('created_by_id', '=', uid)]</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">create the first payment request
+                </p>
+            </field>
+
+        </record>
+        <menuitem id="main_payment_request_menu" name="Payment Request"/>
+        <menuitem id="payment_request_menu" name="Payment Request"
+                  parent="amira_payment_request.main_payment_request_menu"
+                  action="amira_payment_request.payment_request_action"/>
+
+    </data>
+</odoo>

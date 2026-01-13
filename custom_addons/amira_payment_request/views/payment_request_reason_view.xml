@@ -1,0 +1,46 @@
+<odoo>
+    <data>
+        <record id="payment_request_reason_view_tree" model="ir.ui.view">
+            <field name="name">payment_request_reason_view_tree</field>
+            <field name="model">payment.request.reason</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="reason"/>
+
+                </list>
+            </field>
+        </record>
+        <record id="payment_request_reason_view_form" model="ir.ui.view">
+            <field name="name">payment_request_reason_view_form</field>
+            <field name="model">payment.request.reason</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="reason"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="payment_request_reason_action" model="ir.actions.act_window">
+            <field name="name">Payment Request Reason</field>
+            <field name="res_model">payment.request.reason</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create the first payment request reason
+                </p>
+            </field>
+
+        </record>
+
+        <menuitem id="configuration_menu" name ="Configuration"
+                  parent="amira_payment_request.main_payment_request_menu"/>
+
+        <menuitem id="payment_request_reason_menu" name ="Payment Request Reason"
+                  parent="amira_payment_request.configuration_menu"
+                  action="amira_payment_request.payment_request_reason_action"/>
+
+    </data>
+</odoo>

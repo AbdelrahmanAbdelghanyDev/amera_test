@@ -1,0 +1,40 @@
+# -*- coding: utf-8 -*-
+# Part of Odoo. See LICENSE file for full copyright and licensing details.
+{
+    'name': 'Shehabco Payment Request',
+    'version': '18.0.1.0.0',
+    'summary': 'Payment Request',
+    'depends': ['account', 'account_accountant', 'account_asset', 'account_check_printing', 'mail'],
+    'data': [
+        'security/res_groups.xml',
+        'security/ir.model.access.csv',
+        # 'data/payment_request_channel.xml',
+        'data/conf_types.xml',
+        'data/payment_types.xml',
+        # 'data/account_payment_method.xml',
+        # 'data/default_lg_config.xml',
+        # 'data/payment_request_conf.xml',
+        'views/payment_request_view.xml',
+        'views/payment_request_reason_view.xml',
+        'views/account_account_view.xml',
+        'views/account_payment_view.xml',
+        'views/account_move_line_view.xml',
+        'views/account_move_view.xml',
+        'views/payment_request_cong_view.xml',
+        'views/approve_cycle.xml',
+        'views/short_term_loan_view.xml',
+        'views/long_term_loan_view.xml',
+        'views/account_journal.xml',
+        # 'views/account_lc.xml',
+        'views/lc_view.xml',
+        'views/account_lg_configuration.xml',
+        'views/account_lg.xml',
+        'views/account_overdraft.xml',
+        'views/account_facility.xml',
+        'views/account_lc_configuration.xml',
+        'wizard/reject_reason.xml',
+        'wizard/lg_closing.xml',
+
+    ],
+
+}

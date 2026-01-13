@@ -2,7 +2,7 @@
 {
     'name': "analytic_sale",
     'category': '',
-    'depends': ['base','account','shehabco_payment_request'],
+    'depends': ['base','account','amira_payment_request'],
 
     # always loaded
     'data': [

@@ -1,0 +1,58 @@
+<odoo>
+    <data>
+
+        <record id="initial_checks" model="payment.request.conf">
+            <field name="name">initial</field>
+        </record>
+        <record id="payment_checks" model="payment.request.conf">
+            <field name="name">payment</field>
+        </record>
+        <record id="final_checks" model="payment.request.conf">
+            <field name="name">final</field>
+        </record>
+<!--           <record id="vendor_payment" model="payment.type">-->
+<!--            <field name="name">Vendor Payment</field>-->
+<!--        </record>-->
+<!--           <record id="facility_payment" model="payment.type">-->
+<!--            <field name="name">Facility Payment</field>-->
+<!--        </record>-->
+<!--           <record id="internal_transfer" model="payment.type">-->
+<!--            <field name="name">Internal Transfer</field>-->
+<!--        </record>-->
+<!--           <record id="related_company" model="payment.type">-->
+<!--            <field name="name">Related Company</field>-->
+<!--        </record>-->
+<!--           <record id="petty_cash" model="payment.type">-->
+<!--            <field name="name">Petty Cash</field>-->
+<!--        </record>-->
+<!--           <record id="salaries" model="payment.type">-->
+<!--            <field name="name">Salaries</field>-->
+<!--        </record>-->
+<!--           <record id="partner_transfer" model="payment.type">-->
+<!--            <field name="name">Partner Transfer</field>-->
+<!--        </record>-->
+<!--           <record id="loan" model="payment.type">-->
+<!--            <field name="name">Loan</field>-->
+<!--        </record>-->
+<!--           <record id="expenses" model="payment.type">-->
+<!--            <field name="name">Expenses</field>-->
+<!--        </record>-->
+<!--         <record id="lc" model="payment.type">-->
+<!--            <field name="name">LC</field>-->
+<!--        </record>-->
+<!--         <record id="lg" model="payment.type">-->
+<!--            <field name="name">LG</field>-->
+<!--        </record>-->
+<!--         <record id="short_term_loan" model="payment.type">-->
+<!--            <field name="name">Short Term Loan</field>-->
+<!--        </record>-->
+<!--         <record id="long_term_loan" model="payment.type">-->
+<!--            <field name="name">Long Term Loan</field>-->
+<!--        </record>-->
+<!--         <record id="over_draft" model="payment.type">-->
+<!--            <field name="name">Over Draft</field>-->
+<!--        </record>-->
+
+
+    </data>
+</odoo>

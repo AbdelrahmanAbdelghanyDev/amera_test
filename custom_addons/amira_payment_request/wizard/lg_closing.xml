@@ -1,0 +1,22 @@
+<odoo>
+    <data>
+        <record id="lg_closing_form_view" model="ir.ui.view">
+            <field name="name">lg.closing</field>
+            <field name="model">lg.closing</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="closing_percentage" required="1"/>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button string="Close LG" type="object" name="lg_closing_action" class="oe_highlight"/>
+                        <button string="Cancel" special="cancel"/>
+                    </footer>
+
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

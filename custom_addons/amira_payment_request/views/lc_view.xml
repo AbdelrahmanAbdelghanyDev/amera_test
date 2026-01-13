@@ -1,0 +1,117 @@
+<odoo>
+    <data>
+
+        <record id="view_account_lc_tree" model="ir.ui.view">
+            <field name="name">account.lc.list</field>
+            <field name="model">account.lc</field>
+            <field name="arch" type="xml">
+                <list string="account lc ">
+                    <field name="name"/>
+                    <field name="bank_id"/>
+                    <field name="amount"/>
+                    <field name="currency_id"/>
+                    <field name="company_currency"/>
+                    <field name="project_id"/>
+                    <field name="vendor_id"/>
+                    <field name="issuance_date" optional="1"/>
+                    <field name="expiry_date" optional="1"/>
+                    <field name="awb_bol_date" optional="1"/>
+                    <field name="invoice_amount" optional="1"/>
+                    <field name="invoice_company_amount" optional="1"/>
+                    <field name="lc_payment_term" optional="1"/>
+                    <field name="bank_payment_term" optional="1"/>
+                    <field name="purpose" optional="1"/>
+                    <field name="type" widget="selection" optional="1"/>
+                </list>
+            </field>
+        </record>
+        <record id="view_account_lc_form" model="ir.ui.view">
+            <field name="name">account.lc.form</field>
+            <field name="model">account.lc</field>
+            <field name="arch" type="xml">
+                <form string="Account Lc">
+                    <header>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="new,acceptance,benificiary_settle,bank_settle"/>
+                        <button string="Accept" class="btn-primary" type="object" name="action_accept"
+                                invisible="state != 'new'" context="{'add_posted_journal': True}"
+                        />
+                        <button string="Benificiary" class="btn-primary" type="object" name="action_benificiary"
+                                invisible="state != 'acceptance'" context="{'add_posted_journal': True}"/>
+                        <button string="Bank" class="btn-primary" type="object" name="action_bank"
+                                invisible="state != 'acceptance'" context="{'add_posted_journal': True}"/>
+                        <button string="Bank Settle" class="btn-primary" type="object" name="action_bank_settle"
+                                invisible="state != 'benificiary_settle'" context="{'add_posted_journal': True}"/>
+                        <!--                        <button string="Close" class="btn-primary" type="object" name="action_end"-->
+                        <!--                                attrs="{'invisible': [('state', '=', 'close')]}"/>-->
+                    </header>
+                    <sheet>
+                        <div name="button_box" class="oe_button_box">
+                            <field name="move_count" invisible="1"/>
+                            <button name="button_open_journal_entries" class="oe_stat_button" type="object"
+                                    icon="fa-bars"
+                                    invisible="move_count == 0">
+                                Journal Entry
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="bank_id"/>
+                                <field name="amount" required="1"/>
+                                <field name="currency_id" required="1"/>
+                                <field name="company_currency"/>
+                                <field name="project_id"/>
+                                <field name="vendor_id" context="{'default_supplier_rank': 1}"/>
+                            </group>
+                            <group>
+                                <field name="issuance_date"/>
+                                <field name="expiry_date"/>
+                                <field name="awb_bol_date"/>
+                                <field name="invoice_amount"/>
+                                <field name="invoice_company_amount"/>
+                                <field name="lc_payment_term"/>
+                                <field name="bank_payment_term"/>
+                                <field name="type" widget="selection"/>
+                                <field name="vendor_bill" readonly="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="purpose"/>
+                        </group>
+                    </sheet>
+<!--                    <div class="oe_chatter">-->
+<!--                        <field name="message_follower_ids" widget="mail_followers" />-->
+<!--                        <field name="activity_ids" widget="mail_activity" />-->
+<!--                        <field name="message_ids" widget="mail_thread" />-->
+<!--                    </div>-->
+                </form>
+
+
+            </field>
+        </record>
+        <record id="account_lc_sequence" model="ir.sequence">
+            <field name="name">account LC sequence</field>
+            <field name="code">account.lc</field>
+            <field name="prefix">LC/</field>
+            <field eval="1" name="number_next"/>
+            <field eval="1" name="number_increment"/>
+            <field eval="True" name="use_date_range"/>
+            <field eval="False" name="company_id"/>
+            <field name="padding">4</field>
+        </record>
+
+
+        <record id="account_lc_action" model="ir.actions.act_window">
+            <field name="name">LC</field>
+            <field name="res_model">account.lc</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <menuitem id="account_lc_menu" name="LC " parent="account.menu_finance_entries"
+                  action="account_lc_action" sequence="60"/>
+    </data>
+</odoo>

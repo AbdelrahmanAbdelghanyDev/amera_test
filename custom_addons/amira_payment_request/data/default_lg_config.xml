@@ -1,0 +1,11 @@
+<odoo>
+    <data>
+
+        <record id="default_lg_configuration" model="lg.configuration">
+            <field name="name">LG Configuration</field>
+            <field name="lg_account_id">0</field>
+            <field name="lg_bank_account_id">0</field>
+            <field name="covering_account_id">0</field>
+        </record>
+    </data>
+</odoo>

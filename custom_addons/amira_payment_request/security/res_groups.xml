@@ -1,0 +1,27 @@
+<odoo>
+    <data>
+        <!--             category-->
+        <record id ="amira_payment_request.payment_request_categ" model="ir.module.category">
+            <field name="name">Payment Request</field>
+        </record>
+
+        <!--          groups-->
+        <record id = "manager_group" model ="res.groups">
+            <field name="name">Manager</field>
+            <field name="category_id" ref="payment_request_categ"/>
+            <field name="implied_ids" eval="[(4,ref('base.group_user'))]"/>
+        </record>
+        <record id="payment_request_rule" model="ir.rule">
+            <field name="name">payment_request_rule</field>
+            <field name="model_id" ref="model_payment_request"/>
+            <field name="domain_force">['|', ('company_id','=',False),('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="payment_request_reason_rule" model="ir.rule">
+            <field name="name">payment_request_reason_rule</field>
+            <field name="model_id" ref="model_payment_request_reason"/>
+            <field name="domain_force">['|',('company_id','=',False),('company_id', 'in', company_ids)]</field>
+        </record>
+
+
+    </data>
+</odoo>

@@ -1,0 +1,31 @@
+<odoo>
+    <data>
+
+        <record id="bank" model="conf.types">
+            <field name="name">Bank</field>
+        </record>
+           <record id="cash" model="conf.types">
+            <field name="name">Cash</field>
+        </record>
+          <record id="check_request" model="conf.types">
+            <field name="name">Check Request</field>
+        </record>
+           <record id="lc_conf" model="conf.types">
+            <field name="name">LC</field>
+        </record>
+           <record id="lg_conf" model="conf.types">
+            <field name="name">LG</field>
+        </record>
+           <record id="short_term_loan_conf" model="conf.types">
+            <field name="name">Short Term Loan</field>
+        </record>
+           <record id="long_term_loan_conf" model="conf.types">
+            <field name="name">Long Term Loan</field>
+        </record>
+           <record id="over_draft_conf" model="conf.types">
+            <field name="name">Over Draft</field>
+        </record>
+
+
+    </data>
+</odoo>

@@ -56,7 +56,7 @@ class AccountLC(models.Model):
                         'journal_id': get_journal_with_flag_lg.id,
                         'line_ids': move_line,
                         'lc_request_id': self.id,
-                        'payment_type_id': rec.env.ref('shehabco_payment_request.lc').id
+                        'payment_type_id': rec.env.ref('amira_payment_request.lc').id
                     })
 
     def action_benificiary(self):
@@ -93,7 +93,7 @@ class AccountLC(models.Model):
                         'journal_id': get_journal_with_flag_lg.id,
                         'line_ids': move_line,
                         'lc_request_id': self.id,
-                        'payment_type_id': rec.env.ref('shehabco_payment_request.lc').id,
+                        'payment_type_id': rec.env.ref('amira_payment_request.lc').id,
 
                     })
 
@@ -131,7 +131,7 @@ class AccountLC(models.Model):
                         'journal_id': rec.bank_id.id,
                         'line_ids': move_line,
                         'lc_request_id': self.id,
-                        'payment_type_id': rec.env.ref('shehabco_payment_request.lc').id,
+                        'payment_type_id': rec.env.ref('amira_payment_request.lc').id,
 
                     })
     def action_bank_settle(self):
@@ -168,7 +168,7 @@ class AccountLC(models.Model):
                         'journal_id': rec.bank_id.id,
                         'line_ids': move_line,
                         'lc_request_id': self.id,
-                        'payment_type_id': rec.env.ref('shehabco_payment_request.lc').id
+                        'payment_type_id': rec.env.ref('amira_payment_request.lc').id
 
                     })
 

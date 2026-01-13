@@ -1,0 +1,43 @@
+<odoo>
+    <data>
+
+
+          # Refuse Wizard Form View
+            <record id ="refuse_wizard_form_view" model ="ir.ui.view">
+                  <field name="name">refuse wizard form view</field>
+                  <field name="model">reject.wizard</field>
+                  <field name="arch" type="xml">
+                      <form>
+                          <sheet>
+
+                              <group>
+                                <field name="refuse_comment" required="1"/>
+                              </group>
+                          </sheet>
+                               <footer>
+                                  <button string="Reject" type="object" name="do_refuse_action" class="oe_highlight"/>
+                                  <button string="Cancel" special ="cancel" />
+                               </footer>
+
+                      </form>
+                  </field>
+             </record>
+
+
+        # Refuse Wizard Action
+         <record id="refuse_wizard_action" model="ir.actions.act_window">
+            <field name="name">Reject</field>
+            <field name="res_model">reject.wizard</field>
+             <field name="help" type="html">
+                 <p class="o_view_nocontent_smiling_face">create the first Reject
+                 </p>
+             </field>
+
+          </record>
+
+
+
+
+
+    </data>
+</odoo>

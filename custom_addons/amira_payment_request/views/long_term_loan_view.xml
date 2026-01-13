@@ -1,0 +1,118 @@
+<odoo>
+    <data>
+
+
+        <record id="long_term_loan_view_tree" model="ir.ui.view">
+            <field name="name">long_term_loan_view_tree</field>
+            <field name="model">long.term.loan</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="bank_id" />
+                    <field name="amount"/>
+                    <field name="currency_id" />
+                    <field name="amount_in_company_currency" />
+                    <field name="issuance_date" />
+                    <field name="due_date" />
+                    <field name="bank_account_number" optional="1"/>
+                    <field name="bank_loan_account" optional="1"/>
+                    <field name="type" readonly="1" force_save="1" widget="selection" />
+                    <field name="description" optional="1"/>
+                    <field name="purpose" optional="1"/>
+
+                </list>
+            </field>
+        </record>
+        <record id="long_term_loan_view_form" model="ir.ui.view">
+            <field name="name">long_term_loan_view_form</field>
+            <field name="model">long.term.loan</field>
+            <field name="arch" type="xml">
+                <form>
+
+                    <header>
+                        <button string="Confirm" type="object" name="action_confirm"
+                                invisible="state != 'draft'"/>
+                        <button string="Create Entry" class="btn-primary" type="object" name="create_entry"
+                                invisible="state != 'settle'"/>
+                        <field name="state" widget="statusbar"/>
+
+                    </header>
+
+                    <sheet>
+                        <div name="button_box" class="oe_button_box">
+
+                            <button name="button_open_entries" class="oe_stat_button" type="object"
+                                    icon="fa-bars"
+                                    invisible="move_count == 0"
+                            >
+                                Journal Entry
+                            </button>
+                            <field name="move_count" invisible="1"/>
+                        </div>
+                         <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+
+
+                            <group>
+
+                                <field name="bank_id"/>
+                                <field name="amount" required="1"/>
+                                <field name="currency_id" required="1"/>
+                                <field name="amount_in_company_currency" readonly="1"/>
+                                <field name="issuance_date"/>
+                                <field name="due_date"/>
+
+                            </group>
+                            <group>
+                                <field name="bank_account_number"/>
+                                <field name="bank_loan_account"/>
+                                <field name="type" readonly="1" force_save="1" widget="selection"/>
+                                <field name="description"/>
+                                <field name="purpose"/>
+                            </group>
+                        </group>
+
+                    </sheet>
+                    <chatter reload_on_post="True"/>
+
+<!--                    <div class="oe_chatter">-->
+<!--                        <field name="message_follower_ids" widget="mail_followers"/>-->
+<!--                        <field name="message_ids" widget="mail_thread"/>-->
+<!--                        <field name="activity_ids" widget="mail_activity"/>-->
+
+
+<!--                    </div>-->
+                </form>
+            </field>
+        </record>
+
+        <record id="long_loan_sequence" model="ir.sequence">
+            <field name="name">Long Term Loan</field>
+            <field name="code">long.term.loan</field>
+            <field name="prefix">LTL/</field>
+            <field eval="1" name="number_next"/>
+            <field eval="1" name="number_increment"/>
+            <field eval="True" name="use_date_range"/>
+            <field eval="False" name="company_id"/>
+            <field name="padding">4</field>
+        </record>
+
+
+        <record id="long_term_loan_action" model="ir.actions.act_window">
+            <field name="name">Long Term Loan</field>
+            <field name="res_model">long.term.loan</field>
+
+        </record>
+
+
+        <menuitem id="long_term_loan_menu" name="Long term Loan"
+                  parent="account.menu_finance_entries"
+                  action="amira_payment_request.long_term_loan_action"
+                  sequence="52"/>
+
+    </data>
+</odoo>

@@ -1,0 +1,10 @@
+<odoo>
+    <data>
+         <record id="account_payment_method_batch_out_inherit" model="account.payment.method">
+            <field name="name">Batch Deposit</field>
+            <field name="code">batch_payment</field>
+            <field name="payment_type">outbound</field>
+        </record>
+
+    </data>
+</odoo>

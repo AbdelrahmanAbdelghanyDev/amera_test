@@ -1,0 +1,34 @@
+<odoo>
+    <data>
+        <record id="approve_cycle_view_tree" model="ir.ui.view">
+            <field name="name">approve_cycle_view_tree</field>
+            <field name="model">approve.cycle</field>
+            <field name="arch" type="xml">
+                <list editable="bottom" create="1" edit="1" import="1">
+                    <field name="stage" required="1"/>
+                    <field name="user_ids" widget="many2many_tags"/>
+                    <field name="department_id"/>
+                    <field name="sequence"/>
+                </list>
+            </field>
+        </record>
+
+
+
+        <record id="approve_cycle_action" model="ir.actions.act_window">
+            <field name="name">Approve Cycle</field>
+            <field name="res_model">approve.cycle</field>
+            <field name="view_mode">list</field>
+
+        </record>
+
+
+
+        <menuitem id="approve_cycle_menu" name="Approve Cycle"
+                  parent="account.menu_finance_configuration"
+                  action="amira_payment_request.approve_cycle_action"
+                  sequence="0"
+        />
+
+    </data>
+</odoo>

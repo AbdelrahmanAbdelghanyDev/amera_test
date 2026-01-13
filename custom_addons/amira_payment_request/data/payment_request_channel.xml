@@ -1,0 +1,10 @@
+<odoo>
+    <data>
+        <record id="channel_payment_request" model="mail.channel">
+            <field name="name">Payment Request Channel</field>
+            <field name="description">Payment Request Channel</field>
+            <field name="group_public_id" ref="amira_payment_request.manager_group"/>
+            <field name="group_ids" eval="[(4,ref('amira_payment_request.manager_group'))]"/>
+        </record>
+    </data>
+</odoo>

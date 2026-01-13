@@ -1,0 +1,125 @@
+<odoo>
+    <data>
+
+        <record id="view_account_facility_tree" model="ir.ui.view">
+            <field name="name">account.facility.list</field>
+            <field name="model">account.facility</field>
+            <field name="arch" type="xml">
+                <list string="account facility " create="false" delete="false">
+                    <field name="name" />
+                    <field name="bank_id" />
+                    <field name="amount" />
+
+                    <field name="currency_id" />
+
+                    <field name="type" widget="selection" />
+                       <field name="number" />
+
+                    <field name="end_date" />
+                    <field name="cover_percentage_amount_number"/>
+                    <field name="cover_amount" />
+                    <field name="refund_date" optional="1"/>
+                    <field name="facility_amount" optional="1"/>
+                    <field name="extend_date" optional="1"/>
+
+                    <field name="company_currency" optional="1"/>
+                    <field name="project_id" />
+                    <field name="partner_id" optional="1"/>
+                    <field name="issuance_date" optional="1"/>
+                    <field name="expiry_date" optional="1"/>
+                    <field name="awb_bol_date" optional="1"/>
+                    <field name="invoice_amount" optional="1"/>
+                     <field name="account_type" optional="1"/>
+                    <field name="invoice_company_amount" optional="1"/>
+                    <field name="purpose" optional="1"/>
+                    <field name="lc_payment_term" optional="1"/>
+                    <field name="bank_payment_term" optional="1"/>
+                    <field name="bank_account_no" optional="1"/>
+                    <field name="due_date" optional="1"/>
+                    <field name="description" optional="1"/>
+                    <field name="bank_account_number" optional="1"/>
+                    <field name="bank_loan_account" optional="1"/>
+
+
+
+                </list>
+
+
+            </field>
+        </record>
+
+        <record id="view_account_facility_form" model="ir.ui.view">
+            <field name="name">account.facility.form</field>
+            <field name="model">account.facility</field>
+            <field name="arch" type="xml">
+                <form string="Account Lg" create="false" delete="false">
+                    <sheet>
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group colspan="2">
+
+                            <group>
+
+                                <field name="bank_id" readonly="1"
+                                />
+                                <field name="amount" readonly="1"
+                                />
+                                <field name="currency_id" readonly="1"
+                                />
+                                <field name="company_currency" readonly="1"
+                                />
+                                <field name="project_id" readonly="1"/>
+                                <field name="partner_id" readonly="1"
+                                />
+                                 <field name="end_date" readonly="1"/>
+                                <field name="cover_percentage_amount_number" readonly="1"/>
+                                <field name="cover_amount" readonly="1"/>
+                                <field name="refund_date" readonly="1"/>
+                                <field name="facility_amount" readonly="1"/>
+                                <field name="extend_date" readonly="1"/>
+                                <field name="account_type" readonly="1"/>
+
+                            </group>
+
+
+                            <group>
+                                <field name="issuance_date" readonly="1"/>
+                                <field name="expiry_date" readonly="1"/>
+                                <field name="awb_bol_date" readonly="1"/>
+                                <field name="invoice_amount" readonly="1"/>
+                                <field name="invoice_company_amount" readonly="1"/>
+                                <field name="type" widget="selection" readonly="1"/>
+                                <field name="purpose" readonly="1"/>
+                                <field name="lc_payment_term" readonly="1"/>
+                                <field name="bank_payment_term" readonly="1"/>
+                                <field name="bank_account_no" readonly="1"/>
+                                <field name="due_date" readonly="1"/>
+                                <field name="description" readonly="1"/>
+                                <field name="bank_account_number" readonly="1"/>
+                                <field name="bank_loan_account" readonly="1"/>
+
+
+                            </group>
+
+                        </group>
+
+                    </sheet>
+                </form>
+
+
+            </field>
+        </record>
+
+        <record id="account_facility_action" model="ir.actions.act_window">
+            <field name="name">Facility</field>
+            <field name="res_model">account.facility</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <menuitem id="account_facility_menu" name="Facility" parent="account.menu_finance_entries"
+                  action="account_facility_action" sequence="60"/>
+    </data>
+</odoo>

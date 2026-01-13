@@ -1,0 +1,47 @@
+<odoo>
+    <data>
+        <record id="view_account_lg_configuration_tree" model="ir.ui.view">
+            <field name="name">account.lg.configuration.list</field>
+            <field name="model">lg.configuration</field>
+            <field name="arch" type="xml">
+                <list string="Account Lg Config">
+                    <field name="type" required="1"/>
+                    <field name="lg_account_id" required="1"/>
+                    <field name="lg_bank_account_id" required="1"/>
+                    <field name="covering_account_id" required="1"/>
+
+                </list>
+
+
+            </field>
+        </record>
+
+        <record id="view_account_lg_configuration_form" model="ir.ui.view">
+            <field name="name">account.lg.configuration.form</field>
+            <field name="model">lg.configuration</field>
+            <field name="arch" type="xml">
+                <form string="Account Lg Config">
+                    <sheet>
+                        <group>
+                            <field name="type" required="1"/>
+                            <field name="lg_account_id" required="1"/>
+                            <field name="lg_bank_account_id" required="1"/>
+                            <field name="covering_account_id" required="1"/>
+                        </group>
+
+                    </sheet>
+                </form>
+
+
+            </field>
+        </record>
+
+        <record id="account_lg_configuration_action" model="ir.actions.act_window">
+            <field name="name">LG Configuration</field>
+            <field name="res_model">lg.configuration</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <menuitem id="account_lg_configuration_menu" name="LG Configuration" parent="account.menu_analytic_accounting"
+                  action="account_lg_configuration_action" sequence="2"/>
+    </data>
+</odoo>

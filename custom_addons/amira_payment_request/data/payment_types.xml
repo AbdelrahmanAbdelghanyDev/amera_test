@@ -1,0 +1,73 @@
+<odoo>
+    <data>
+
+        <record id="expenses" model="payment.type">
+            <field name="name">Expenses</field>
+        </record>
+
+         <record id="petty_cash" model="payment.type">
+            <field name="name">Petty Cash</field>
+        </record>
+
+         <record id="loan" model="payment.type">
+            <field name="name">Loan</field>
+        </record>
+
+        <record id="partner_transfer" model="payment.type">
+            <field name="name">Partner Transfer</field>
+        </record>
+
+
+
+        <record id="issuing_checks" model="payment.type">
+            <field name="name">Issuing Checks</field>
+        </record>
+        <record id="vendor_payment" model="payment.type">
+            <field name="name">Vendor Payment</field>
+        </record>
+        <record id="facility_payment" model="payment.type">
+            <field name="name">Facility Payment</field>
+        </record>
+        <record id="internal_transfer" model="payment.type">
+            <field name="name">Internal Transfer</field>
+        </record>
+        <record id="third_party_partner" model="payment.type">
+            <field name="name">Third Party Partner</field>
+        </record>
+        <record id="fixed_assets" model="payment.type">
+            <field name="name">Fixed Assets</field>
+        </record>
+        <record id="funding_for_company_safe" model="payment.type">
+            <field name="name">Funding For Company Safe</field>
+        </record>
+        <record id="related_company_transfer" model="payment.type">
+            <field name="name">Related Company Transfer</field>
+        </record>
+
+        <record id="salaries" model="payment.type">
+            <field name="name">Salaries</field>
+        </record>
+        <record id="partner_transfer" model="payment.type">
+            <field name="name">Partner Transfer</field>
+        </record>
+
+
+        <record id="lc" model="payment.type">
+            <field name="name">LC</field>
+        </record>
+        <record id="lg" model="payment.type">
+            <field name="name">LG</field>
+        </record>
+        <record id="short_term_loan_payment_type" model="payment.type">
+            <field name="name">Short Term Loan</field>
+        </record>
+        <record id="long_term_loan_payment_type" model="payment.type">
+            <field name="name">Long Term Loan</field>
+        </record>
+        <record id="over_draft_payment_type" model="payment.type">
+            <field name="name">Over Draft</field>
+        </record>
+
+
+    </data>
+</odoo>
